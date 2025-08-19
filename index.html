@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Персональный гороскоп вязальщицы на год</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Animated background particles */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            width: 3px;
+            height: 3px;
+            background: radial-gradient(circle, #ffd700, #ff6b35);
+            border-radius: 50%;
+            animation: float 6s infinite ease-in-out;
+            opacity: 0.7;
+            box-shadow: 0 0 6px #ffd700;
+        }
+
+        @keyframes float {
+            0%, 100% { 
+                transform: translateY(0px) translateX(0px) rotate(0deg);
+                opacity: 0.7;
+            }
+            25% { 
+                transform: translateY(-20px) translateX(10px) rotate(90deg);
+                opacity: 1;
+            }
+            50% { 
+                transform: translateY(-40px) translateX(-5px) rotate(180deg);
+                opacity: 0.5;
+            }
+            75% { 
+                transform: translateY(-20px) translateX(-15px) rotate(270deg);
+                opacity: 1;
+            }
+        }
+
+        .container {
+                z-index: 2;
+    max-width: 1100px;
+    margin: 0px auto;
+    padding: 0px;
+        }
+
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            border-radius: 25px;
+            padding: 50px;
+            margin: 20px 0;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 50px;
+            color: #ffd700;
+        }
+
+        .header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 50px;
+            font-weight: 800;
+            text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.7);
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, #ffd700 0%, #ff6b35 50%, #ffd700 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -1px;
+            line-height: 1.1;
+        }
+
+        .subtitle {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: #e6e6fa;
+            font-style: italic;
+            margin-bottom: 30px;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+        }
+
+        .divider {
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #ffd700, #ff6b35, #ffd700, transparent);
+            margin: 40px 0;
+            position: relative;
+            border-radius: 2px;
+        }
+
+        .divider::before {
+            content: "✦";
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            background: rgba(26, 26, 46, 0.95);
+            color: #ffd700;
+            padding: 8px 20px;
+            font-size: 1.5rem;
+            border-radius: 20px;
+            border: 2px solid #ffd700;
+        }
+
+        .input-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+
+        .input-group {
+            position: relative;
+        }
+
+        .input-group label {
+            display: block;
+            color: #ffd700;
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            font-family: 'Playfair Display', serif;
+            letter-spacing: 0.3px;
+        }
+
+        .input-group input,
+        .input-group select {
+            width: 100%;
+            padding: 18px 25px;
+            background: rgba(255, 255, 255, 0.12);
+            border: 2px solid rgba(255, 215, 0, 0.4);
+            border-radius: 15px;
+            color: #fff;
+            font-size: 1.2rem;
+            font-family: 'Inter', sans-serif;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .input-group input:focus,
+        .input-group select:focus {
+            outline: none;
+            border-color: #ffd700;
+            box-shadow: 0 0 25px rgba(255, 215, 0, 0.4);
+            transform: translateY(-2px);
+        }
+
+        /* Enhanced Color Picker */
+        .color-picker-container {
+            margin-top: 20px;
+        }
+
+        .color-picker-toggle {
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.15), rgba(255, 107, 53, 0.15));
+            border: 2px solid rgba(255, 215, 0, 0.4);
+            border-radius: 20px;
+            padding: 20px 30px;
+            color: #ffd700;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            font-size: 1.3rem;
+            width: 100%;
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            position: relative;
+            overflow: hidden;
+            letter-spacing: 0.5px;
+        }
+
+        .color-picker-toggle::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 215, 0, 0.2), transparent);
+            transition: left 0.6s;
+        }
+
+        .color-picker-toggle:hover::before {
+            left: 100%;
+        }
+
+        .color-picker-toggle:hover {
+            border-color: #ffd700;
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.25), rgba(255, 107, 53, 0.25));
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.4);
+            transform: translateY(-3px);
+        }
+
+        .color-picker-toggle.active {
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.3), rgba(255, 107, 53, 0.3));
+            border-color: #ffd700;
+            box-shadow: 0 0 25px rgba(255, 215, 0, 0.3);
+        }
+
+        /* Beautiful Color Palette */
+        .color-picker {
+            display: none;
+            padding: 30px;
+            background: linear-gradient(135deg, rgba(0, 0, 0, 0.3), rgba(26, 26, 46, 0.4));
+            border-radius: 20px;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            margin-top: 25px;
+            backdrop-filter: blur(10px);
+        }
+
+        .color-picker.show {
+            display: block;
+            animation: slideDown 0.5s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px) scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .color-palette-header {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #ffd700;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            font-weight: 600;
+        }
+
+        .color-categories {
+            display: grid;
+            gap: 25px;
+        }
+
+        .color-category {
+            text-align: center;
+        }
+
+        .category-title {
+            color: #e6e6fa;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            letter-spacing: 0.3px;
+        }
+
+        .color-row {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .color-option {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            border: 3px solid transparent;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .color-option::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 18px;
+            height: 18px;
+            border: 3px solid #fff;
+            border-radius: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.9);
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.8);
+        }
+
+        .color-option:hover {
+            transform: scale(1.2) translateY(-3px);
+            border-color: rgba(255, 215, 0, 0.8);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4), 0 0 15px rgba(255, 215, 0, 0.3);
+        }
+
+        .color-option.selected {
+            border-color: #ffd700;
+            box-shadow: 0 0 30px rgba(255, 215, 0, 0.7), 0 8px 25px rgba(0, 0, 0, 0.4);
+            transform: scale(1.15) translateY(-2px);
+        }
+
+        .color-option.selected::after {
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        /* Enhanced Color Definitions */
+        .color-option.red { background: linear-gradient(135deg, #ff1744 0%, #dc143c 50%, #b71c1c 100%); }
+        .color-option.crimson { background: linear-gradient(135deg, #d32f2f 0%, #8b0000 50%, #5d0000 100%); }
+        .color-option.pink { background: linear-gradient(135deg, #ff69b4 0%, #ff1493 50%, #c2185b 100%); }
+        .color-option.coral { background: linear-gradient(135deg, #ff7043 0%, #ff5722 50%, #d84315 100%); }
+        .color-option.orange { background: linear-gradient(135deg, #ff9800 0%, #ff6b35 50%, #e65100 100%); }
+        .color-option.amber { background: linear-gradient(135deg, #ffc107 0%, #ffb300 50%, #ff8f00 100%); }
+        
+        .color-option.gold { background: linear-gradient(135deg, #ffd700 0%, #ffb300 50%, #ff8f00 100%); }
+        .color-option.yellow { background: linear-gradient(135deg, #ffeb3b 0%, #ffd700 50%, #ffb300 100%); }
+        .color-option.lime { background: linear-gradient(135deg, #8bc34a 0%, #689f38 50%, #33691e 100%); }
+        .color-option.green { background: linear-gradient(135deg, #4caf50 0%, #2e7d32 50%, #1b5e20 100%); }
+        .color-option.emerald { background: linear-gradient(135deg, #00e676 0%, #00c853 50%, #00a83f 100%); }
+        .color-option.teal { background: linear-gradient(135deg, #26a69a 0%, #00695c 50%, #004d40 100%); }
+        
+        .color-option.cyan { background: linear-gradient(135deg, #00e5ff 0%, #00bcd4 50%, #0097a7 100%); }
+        .color-option.blue { background: linear-gradient(135deg, #2196f3 0%, #1976d2 50%, #0d47a1 100%); }
+        .color-option.navy { background: linear-gradient(135deg, #3f51b5 0%, #1a237e 50%, #000051 100%); }
+        .color-option.purple { background: linear-gradient(135deg, #9c27b0 0%, #6a1b9a 50%, #4a148c 100%); }
+        .color-option.violet { background: linear-gradient(135deg, #673ab7 0%, #512da8 50%, #311b92 100%); }
+        .color-option.magenta { background: linear-gradient(135deg, #e91e63 0%, #ad1457 50%, #880e4f 100%); }
+        
+        .color-option.white { background: linear-gradient(135deg, #ffffff 0%, #f5f5f5 50%, #e0e0e0 100%); }
+        .color-option.silver { background: linear-gradient(135deg, #e0e0e0 0%, #bdbdbd 50%, #9e9e9e 100%); }
+        .color-option.gray { background: linear-gradient(135deg, #9e9e9e 0%, #616161 50%, #424242 100%); }
+        .color-option.charcoal { background: linear-gradient(135deg, #616161 0%, #424242 50%, #212121 100%); }
+        .color-option.black { background: linear-gradient(135deg, #424242 0%, #212121 50%, #000000 100%); }
+        .color-option.brown { background: linear-gradient(135deg, #8d6e63 0%, #5d4037 50%, #3e2723 100%); }
+
+        .tool-selector {
+            display: flex;
+            gap: 25px;
+            justify-content: center;
+            margin-top: 20px;
+        }
+
+        .tool-option {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+            border: 2px solid rgba(255, 215, 0, 0.4);
+            border-radius: 18px;
+            padding: 25px 35px;
+            color: #fff;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            font-size: 1.3rem;
+            font-weight: 600;
+            font-family: 'Playfair Display', serif;
+            position: relative;
+            overflow: hidden;
+            letter-spacing: 0.3px;
+        }
+
+        .tool-option::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 215, 0, 0.15), transparent);
+            transition: left 0.6s;
+        }
+
+        .tool-option:hover::before {
+            left: 100%;
+        }
+
+        .tool-option:hover,
+        .tool-option.selected {
+            border-color: #ffd700;
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.2), rgba(255, 107, 53, 0.2));
+            box-shadow: 0 0 25px rgba(255, 215, 0, 0.4);
+            transform: translateY(-3px);
+        }
+
+        .calculate-btn {
+            display: block;
+            width: 350px;
+            margin: 50px auto;
+            padding: 25px 45px;
+            background: linear-gradient(135deg, #ffd700 0%, #ff6b35 50%, #ffd700 100%);
+            border: none;
+            border-radius: 50px;
+            color: #1a1a2e;
+            font-size: 1.5rem;
+            font-weight: 800;
+            font-family: 'Playfair Display', serif;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            box-shadow: 0 6px 20px rgba(255, 215, 0, 0.5);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .calculate-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.6s;
+        }
+
+        .calculate-btn:hover::before {
+            left: 100%;
+        }
+
+        .calculate-btn:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.7);
+        }
+
+        .results {
+            display: none;
+        }
+
+        .results.show {
+            display: block;
+            animation: fadeIn 1.2s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .chertog-info {
+            text-align: center;
+            margin-bottom: 50px;
+            padding: 30px;
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.1), rgba(255, 107, 53, 0.1));
+            border-radius: 25px;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+        }
+
+        .chertog-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            color: #ffd700;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .chertog-description {
+            font-size: 1.4rem;
+            color: #e6e6fa;
+            line-height: 1.7;
+            margin-bottom: 25px;
+            font-weight: 400;
+            letter-spacing: 0.3px;
+        }
+
+        .month-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 25px;
+            margin: 40px 0;
+        }
+
+        .month-card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.04));
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            border-radius: 20px;
+            padding: 30px;
+            transition: all 0.4s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .month-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 15px 40px rgba(255, 215, 0, 0.25), 0 5px 15px rgba(0, 0, 0, 0.3);
+            border-color: rgba(255, 215, 0, 0.5);
+        }
+
+        .month-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: #ffd700;
+            margin-bottom: 20px;
+            text-align: center;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .month-content {
+            color: #e6e6fa;
+            line-height: 1.6;
+            font-size: 1.15rem;
+            font-weight: 400;
+        }
+
+        .month-content strong {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            font-size: 1.1em;
+            color: #ffd700;
+        }
+
+        .pattern-name {
+            color: #ff6b35;
+            font-weight: 600;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1em;
+        }
+
+        .lucky-days {
+            background: linear-gradient(135deg, rgba(255, 107, 53, 0.15), rgba(255, 107, 53, 0.08));
+            border-radius: 12px;
+            padding: 15px;
+            margin-top: 15px;
+            border: 1px solid rgba(255, 107, 53, 0.3);
+        }
+
+        .color-combination {
+            display: flex;
+            gap: 12px;
+            margin: 12px 0;
+            align-items: center;
+        }
+
+        .color-sample {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: 2px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2.8rem;
+            }
+            
+            .subtitle {
+                font-size: 1.4rem;
+            }
+            
+            .input-section {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            
+            .month-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .glass-panel {
+                padding: 30px;
+            }
+
+            .calculate-btn {
+                width: 300px;
+                font-size: 1.3rem;
+            }
+
+            .color-option {
+                width: 45px;
+                height: 45px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="particles" id="particles"></div>
+    
+    <div class="container">
+        <div class="glass-panel">
+            <div class="header">
+                <h1>Персональный гороскоп вязальщицы</h1>
+                <div class="subtitle">Узнайте силу узоров Сварога для вашей судьбы</div>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="input-section">
+                <div class="input-group">
+                    <label for="birthdate">Дата рождения</label>
+                    <input type="date" id="birthdate" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Любимые цвета пряжи</label>
+                    <div class="color-picker-container">
+                        <button type="button" class="color-picker-toggle" onclick="toggleColorPicker()">
+                            Выберите цвета из палитры
+                        </button>
+                        <div class="color-picker" id="colorPicker">
+                            <!-- Row 1: Красные и теплые -->
+                            <div class="color-option red" data-color="red" title="Красный - цвет жизни и любви"></div>
+                            <div class="color-option crimson" data-color="crimson" title="Алый - цвет страсти и силы"></div>
+                            <div class="color-option pink" data-color="pink" title="Розовый - цвет нежности и заботы"></div>
+                            <div class="color-option coral" data-color="coral" title="Коралловый - цвет жизненной энергии"></div>
+                            <div class="color-option orange" data-color="orange" title="Оранжевый - священный цвет огня Сварога"></div>
+                            <div class="color-option amber" data-color="amber" title="Янтарный - цвет древней мудрости"></div>
+                            
+                            <!-- Row 2: Желтые и золотые -->
+                            <div class="color-option gold" data-color="gold" title="Золотой - цвет солнца и богатства"></div>
+                            <div class="color-option yellow" data-color="yellow" title="Желтый - цвет радости и света"></div>
+                            <div class="color-option lime" data-color="lime" title="Лимонный - цвет свежести и обновления"></div>
+                            <div class="color-option green" data-color="green" title="Зеленый - цвет природы и роста"></div>
+                            <div class="color-option emerald" data-color="emerald" title="Изумрудный - цвет гармонии и исцеления"></div>
+                            <div class="color-option teal" data-color="teal" title="Бирюзовый - цвет спокойствия и мудрости"></div>
+                            
+                            <!-- Row 3: Синие и холодные -->
+                            <div class="color-option cyan" data-color="cyan" title="Голубой - цвет неба и чистоты"></div>
+                            <div class="color-option blue" data-color="blue" title="Синий - цвет духовности и глубины"></div>
+                            <div class="color-option navy" data-color="navy" title="Темно-синий - цвет мистики и тайны"></div>
+                            <div class="color-option purple" data-color="purple" title="Фиолетовый - цвет магии и преображения"></div>
+                            <div class="color-option violet" data-color="violet" title="Сиреневый - цвет интуиции и вдохновения"></div>
+                            <div class="color-option magenta" data-color="magenta" title="Пурпурный - цвет королевской власти"></div>
+                            
+                            <!-- Row 4: Нейтральные -->
+                            <div class="color-option white" data-color="white" title="Белый - цвет чистоты и защиты"></div>
+                            <div class="color-option silver" data-color="silver" title="Серебряный - цвет лунной магии"></div>
+                            <div class="color-option gray" data-color="gray" title="Серый - цвет стабильности и баланса"></div>
+                            <div class="color-option charcoal" data-color="charcoal" title="Угольный - цвет силы и глубины"></div>
+                            <div class="color-option black" data-color="black" title="Черный - цвет мудрости и защиты"></div>
+                            <div class="color-option brown" data-color="brown" title="Коричневый - цвет земли и стабильности"></div>
+                            
+                            <!-- Row 5: Дополнительные -->
+                            <div class="color-option beige" data-color="beige" title="Бежевый - цвет уюта и комфорта"></div>
+                            <div class="color-option tan" data-color="tan" title="Песочный - цвет времени и мудрости"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>Предпочитаемый инструмент</label>
+                    <div class="tool-selector">
+                        <div class="tool-option" data-tool="needles">Спицы</div>
+                        <div class="tool-option" data-tool="hook">Крючок</div>
+                    </div>
+                </div>
+            </div>
+
+            <button class="calculate-btn" onclick="calculateHoroscope()">
+                Получить персональный гороскоп
+            </button>
+
+            <div class="results" id="results">
+                <div class="divider"></div>
+                
+                <div class="chertog-info">
+                    <div class="chertog-name" id="chertogName"></div>
+                    <div class="chertog-description" id="chertogDescription"></div>
+                </div>
+
+                <div class="month-grid" id="monthGrid"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Create animated particles
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 50;
+
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 6 + 's';
+                particle.style.animationDuration = (3 + Math.random() * 6) + 's';
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        // Slavic chertogs data based on research
+        const chertogs = [
+            { 
+                name: "Чертог Девы", 
+                period: [8, 28, 9, 20], 
+                description: "Дева под покровительством Дживы дарует мастерство в создании защитных узоров. Ваши руки творят настоящие обереги.",
+                patron: "Джива",
+                tree: "Яблоня",
+                element: "Земля"
+            },
+            { 
+                name: "Чертог Вепря", 
+                period: [9, 21, 10, 12], 
+                description: "Рамхат покровительствует силе и упорству. Ваши узоры обладают мощной энергией защиты от врагов.",
+                patron: "Рамхат",
+                tree: "Груша",
+                element: "Земля"
+            },
+            { 
+                name: "Чертог Щуки", 
+                period: [10, 13, 11, 3], 
+                description: "Рожана дарует интуицию в выборе узоров. Вы чувствуете, какой орнамент принесет удачу.",
+                patron: "Рожана",
+                tree: "Слива",
+                element: "Вода"
+            },
+            { 
+                name: "Чертог Лебедя", 
+                period: [11, 4, 11, 25], 
+                description: "Макошь благословляет ваше рукоделие. Узоры получаются особенно изящными и гармоничными.",
+                patron: "Макошь",
+                tree: "Сосна",
+                element: "Воздух"
+            },
+            { 
+                name: "Чертог Змея", 
+                period: [11, 26, 12, 17], 
+                description: "Семаргл наделяет мудростью древних мастериц. Вы знаете тайны самых сложных переплетений.",
+                patron: "Семаргл",
+                tree: "Липа",
+                element: "Огонь"
+            },
+            { 
+                name: "Чертог Ворона", 
+                period: [12, 18, 1, 8], 
+                description: "Коляда дарует знание сакральных узоров. Ваши работы обладают особой силой в зимнее время.",
+                patron: "Коляда",
+                tree: "Лиственница",
+                element: "Воздух"
+            },
+            { 
+                name: "Чертог Медведя", 
+                period: [1, 9, 1, 31], 
+                description: "Сварог сам покровительствует вашему мастерству. Вы - истинная наследница древних традиций.",
+                patron: "Сварог",
+                tree: "Бук",
+                element: "Огонь"
+            },
+            { 
+                name: "Чертог Бусла", 
+                period: [2, 1, 2, 20], 
+                description: "Род благословляет семейные узоры. Ваши изделия укрепляют родственные связи.",
+                patron: "Род",
+                tree: "Ива",
+                element: "Воздух"
+            },
+            { 
+                name: "Чертог Волка", 
+                period: [2, 21, 3, 22], 
+                description: "Велес наделяет силой защитных орнаментов. Ваши узоры отводят беду от дома.",
+                patron: "Велес",
+                tree: "Тополь",
+                element: "Огонь"
+            },
+            { 
+                name: "Чертог Лисы", 
+                period: [3, 23, 4, 14], 
+                description: "Марена дарует хитрость в создании сложных узоров. Вы мастерски обманываете злые силы.",
+                patron: "Марена",
+                tree: "Смородина",
+                element: "Огонь"
+            },
+            { 
+                name: "Чертог Тура", 
+                period: [4, 15, 5, 6], 
+                description: "Крышень покровительствует мощным орнаментам. Ваши узоры дают силу и выносливость.",
+                patron: "Крышень",
+                tree: "Осина",
+                element: "Земля"
+            },
+            { 
+                name: "Чертог Лося", 
+                period: [5, 7, 5, 28], 
+                description: "Лада благословляет узоры любви и гармонии. Ваши изделия привлекают счастье в семью.",
+                patron: "Лада",
+                tree: "Березa",
+                element: "Земля"
+            },
+            { 
+                name: "Чертог Финиста", 
+                period: [5, 29, 6, 19], 
+                description: "Вишень дарует ясность видения. Вы интуитивно выбираете нужные цвета и узоры.",
+                patron: "Вишень",
+                tree: "Вишня",
+                element: "Воздух"
+            },
+            { 
+                name: "Чертог Коня", 
+                period: [6, 20, 7, 12], 
+                description: "Купала наделяет энергией солнца. Ваши узоры особенно сильны в период цветения.",
+                patron: "Купала",
+                tree: "Папоротник",
+                element: "Огонь"
+            },
+            { 
+                name: "Чертог Орла", 
+                period: [7, 13, 8, 3], 
+                description: "Перун дарует силу огненных узоров. Ваши орнаменты защищают от молнии и бури.",
+                patron: "Перун",
+                tree: "Дуб",
+                element: "Огонь"
+            },
+            { 
+                name: "Чертог Раса", 
+                period: [8, 4, 8, 27], 
+                description: "Тарх покровительствует совершенству форм. Ваши узоры достигают высшего мастерства.",
+                patron: "Тарх",
+                tree: "Ясень",
+                element: "Огонь"
+            }
+        ];
+
+        // Pattern data for each month
+        const monthlyPatterns = {
+            1: { pattern: "Морозные кристаллы", colors: ["white", "blue"], element: "Вода", power: "защита от холода" },
+            2: { pattern: "Медвежья лапа", colors: ["warm", "black"], element: "Земля", power: "сила и выносливость" },
+            3: { pattern: "Весенние ростки", colors: ["green", "gold"], element: "Земля", power: "рост и обновление" },
+            4: { pattern: "Птичьи крылья", colors: ["blue", "white"], element: "Воздух", power: "свобода и легкость" },
+            5: { pattern: "Майские цветы", colors: ["green", "gold"], element: "Земля", power: "любовь и плодородие" },
+            6: { pattern: "Солнечные лучи", colors: ["gold", "orange"], element: "Огонь", power: "энергия и радость" },
+            7: { pattern: "Громовые знаки", colors: ["red", "gold"], element: "Огонь", power: "защита от бури" },
+            8: { pattern: "Колосья пшеницы", colors: ["gold", "warm"], element: "Земля", power: "изобилие и достаток" },
+            9: { pattern: "Осенние листья", colors: ["orange", "warm"], element: "Земля", power: "мудрость и зрелость" },
+            10: { pattern: "Звериные следы", colors: ["black", "warm"], element: "Земля", power: "интуиция и чутье" },
+            11: { pattern: "Ледяные узоры", colors: ["white", "blue"], element: "Вода", power: "ясность мыслей" },
+            12: { pattern: "Зимнее солнце", colors: ["gold", "white"], element: "Огонь", power: "надежда и обновление" }
+        };
+
+        let selectedColors = [];
+        let selectedTool = '';
+
+        // Toggle color picker visibility
+        function toggleColorPicker() {
+            const colorPicker = document.getElementById('colorPicker');
+            const toggle = document.querySelector('.color-picker-toggle');
+            
+            colorPicker.classList.toggle('show');
+            toggle.classList.toggle('active');
+            
+            if (colorPicker.classList.contains('show')) {
+                toggle.textContent = 'Скрыть палитру цветов';
+            } else {
+                toggle.textContent = 'Выберите цвета из палитры';
+            }
+        }
+
+        // Color selection
+        document.querySelectorAll('.color-option').forEach(option => {
+            option.addEventListener('click', function() {
+                this.classList.toggle('selected');
+                const color = this.dataset.color;
+                if (selectedColors.includes(color)) {
+                    selectedColors = selectedColors.filter(c => c !== color);
+                } else {
+                    selectedColors.push(color);
+                }
+                updateColorPickerToggle();
+            });
+        });
+
+        function updateColorPickerToggle() {
+            const toggle = document.querySelector('.color-picker-toggle');
+            if (selectedColors.length === 0) {
+                toggle.textContent = 'Выберите цвета из палитры';
+            } else {
+                toggle.textContent = `Выбрано цветов: ${selectedColors.length}`;
+            }
+        }
+
+        // Tool selection
+        document.querySelectorAll('.tool-option').forEach(option => {
+            option.addEventListener('click', function() {
+                document.querySelectorAll('.tool-option').forEach(o => o.classList.remove('selected'));
+                this.classList.add('selected');
+                selectedTool = this.dataset.tool;
+            });
+        });
+
+        function getChertogByDate(date) {
+            const month = date.getMonth() + 1;
+            const day = date.getDate();
+            
+            for (let chertog of chertogs) {
+                const [startMonth, startDay, endMonth, endDay] = chertog.period;
+                
+                if (startMonth === endMonth) {
+                    if (month === startMonth && day >= startDay && day <= endDay) {
+                        return chertog;
+                    }
+                } else {
+                    if ((month === startMonth && day >= startDay) || 
+                        (month === endMonth && day <= endDay)) {
+                        return chertog;
+                    }
+                }
+            }
+            
+            return chertogs[0];
+        }
+
+        function getLuckyDays(month, chertog) {
+            const days = [];
+            const baseDay = chertog.period[1];
+            
+            for (let i = 0; i < 4; i++) {
+                let day = (baseDay + i * 7) % 30;
+                if (day === 0) day = 30;
+                if (day <= 31) days.push(day);
+            }
+            
+            return days.slice(0, 3);
+        }
+
+        function getPersonalizedRecommendations(chertog, selectedColors, selectedTool, month) {
+            const monthData = monthlyPatterns[month];
+            let recommendations = `Узор "${monthData.pattern}" `;
+            
+            if (selectedTool === 'needles') {
+                recommendations += "лучше всего вяжется спицами с использованием кос и переплетений. ";
+            } else {
+                recommendations += "идеально подходит для крючка - используйте столбики разной высоты. ";
+            }
+            
+            // Color matching
+            const matchingColors = selectedColors.filter(color => monthData.colors.includes(color));
+            if (matchingColors.length > 0) {
+                recommendations += `Ваши любимые цвета ${matchingColors.join(', ')} идеально подходят для этого месяца. `;
+            }
+            
+            return recommendations;
+        }
+
+        function calculateHoroscope() {
+            const birthdate = document.getElementById('birthdate').value;
+            
+            if (!birthdate || selectedColors.length === 0 || !selectedTool) {
+                alert('Пожалуйста, заполните все поля');
+                return;
+            }
+            
+            const date = new Date(birthdate);
+            const chertog = getChertogByDate(date);
+            
+            document.getElementById('chertogName').textContent = chertog.name;
+            document.getElementById('chertogDescription').innerHTML = `
+                <strong>Покровитель:</strong> ${chertog.patron}<br>
+                <strong>Священное древо:</strong> ${chertog.tree}<br>
+                <strong>Стихия:</strong> ${chertog.element}<br><br>
+                ${chertog.description}
+            `;
+            
+            const monthGrid = document.getElementById('monthGrid');
+            monthGrid.innerHTML = '';
+            
+            const monthNames = [
+                'Январь', 'Февраль', 'Март', 'Апрель', 'Май', 'Июнь',
+                'Июль', 'Август', 'Сентябрь', 'Октябрь', 'Ноябрь', 'Декабрь'
+            ];
+            
+            for (let month = 1; month <= 12; month++) {
+                const monthData = monthlyPatterns[month];
+                const luckyDays = getLuckyDays(month, chertog);
+                const personalizedRec = getPersonalizedRecommendations(chertog, selectedColors, selectedTool, month);
+                
+                const monthCard = document.createElement('div');
+                monthCard.className = 'month-card';
+                monthCard.innerHTML = `
+                    <div class="month-title">${monthNames[month - 1]}</div>
+                    <div class="month-content">
+                        <div style="margin-bottom: 15px;">
+                            <strong>Рекомендуемый узор:</strong><br>
+                            <span class="pattern-name">"${monthData.pattern}"</span>
+                        </div>
+                        
+                        <div style="margin-bottom: 15px;">
+                            <strong>Цветовое сочетание:</strong><br>
+                            <div class="color-combination">
+                                ${monthData.colors.map(color => {
+                                    const colorMap = {
+                                        red: '#dc143c', gold: '#ffd700', orange: '#ff6b35', 
+                                        warm: '#8b4513', white: '#f8f8ff', black: '#2f2f2f',
+                                        green: '#228b22', blue: '#4169e1', crimson: '#8b0000',
+                                        pink: '#ff69b4', coral: '#ff7f50', amber: '#ffbf00',
+                                        yellow: '#ffff00', lime: '#32cd32', emerald: '#50c878',
+                                        teal: '#008080', cyan: '#00ffff', navy: '#000080',
+                                        purple: '#800080', violet: '#8a2be2', magenta: '#ff00ff',
+                                        silver: '#c0c0c0', gray: '#808080', charcoal: '#36454f',
+                                        brown: '#8b4513', beige: '#f5f5dc', tan: '#d2b48c'
+                                    };
+                                    return `<div class="color-sample" style="background-color: ${colorMap[color]}"></div>`;
+                                }).join('')}
+                                <span>${monthData.colors.map(c => c.charAt(0).toUpperCase() + c.slice(1)).join(' + ')}</span>
+                            </div>
+                        </div>
+                        
+                        <div style="margin-bottom: 15px;">
+                            <strong>Сила узора:</strong> ${monthData.power}
+                        </div>
+                        
+                        <div style="margin-bottom: 15px;">
+                            <strong>Стихия месяца:</strong> ${monthData.element}
+                        </div>
+                        
+                        <div class="lucky-days">
+                            <strong>Благоприятные дни:</strong> ${luckyDays.join(', ')} числа
+                        </div>
+                        
+                        <div style="margin-top: 15px; padding-top: 15px; border-top: 1px solid rgba(255,215,0,0.2);">
+                            <strong>Персональная рекомендация:</strong><br>
+                            ${personalizedRec}
+                        </div>
+                    </div>
+                `;
+                monthGrid.appendChild(monthCard);
+            }
+            
+            document.getElementById('results').classList.add('show');
+            document.getElementById('results').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Initialize particles on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            createParticles();
+            
+            // Set default date to today
+            const today = new Date();
+            document.getElementById('birthdate').valueAsDate = today;
+        });
+
+        // Add some interactive elements
+        document.addEventListener('mousemove', function(e) {
+            const particles = document.querySelectorAll('.particle');
+            const mouseX = e.clientX;
+            const mouseY = e.clientY;
+            
+            particles.forEach((particle, index) => {
+                const rect = particle.getBoundingClientRect();
+                const particleX = rect.left + rect.width / 2;
+                const particleY = rect.top + rect.height / 2;
+                
+                const distance = Math.sqrt(
+                    Math.pow(mouseX - particleX, 2) + Math.pow(mouseY - particleY, 2)
+                );
+                
+                if (distance < 100) {
+                    const force = (100 - distance) / 100;
+                    particle.style.transform = `scale(${1 + force * 0.5})`;
+                    particle.style.opacity = Math.min(1, 0.7 + force * 0.3);
+                }
+            });
+        });
+
+        // Enhanced color meanings for tooltips
+const colorMeanings = {
+    red: "Красный - цвет жизни, любви и защиты от зла. Узоры в красных тонах оберегают семью и дают силу божественной искры творчества.",
+    crimson: "Алый - цвет страсти и силы. Символизирует огонь Сварога и защищает от негативной энергии.",
+    pink: "Розовый - цвет нежности и заботы. Приносит гармонию в семейные отношения и женскую мудрость.",
+    coral: "Коралловый - цвет жизненной энергии и здоровья. Укрепляет жизненные силы и дает выносливость.",
+    orange: "Оранжевый - священный цвет огня Сварога. Дает энергию для творчества, новых начинаний и привлекает удачу в делах.",
+    amber: "Янтарный - цвет древней мудрости и времени. Связывает с энергией предков и дает глубокое понимание.",
+    gold: "Золотой - цвет солнца, богатства и божественной силы. Привлекает достаток, успех и благословение высших сил.",
+    yellow: "Желтый - цвет радости и света. Приносит оптимизм, ясность мысли и солнечную энергию в дом.",
+    lime: "Лимонный - цвет свежести и обновления. Очищает пространство от застоялой энергии и приносит перемены.",
+    green: "Зеленый - цвет природы и роста. Способствует исцелению, гармонии с природой и процветанию.",
+    emerald: "Изумрудный - цвет гармонии и исцеления. Балансирует энергии и приносит душевный покой.",
+    teal: "Бирюзовый - цвет спокойствия и мудрости. Развивает интуицию и помогает в принятии решений.",
+    cyan: "Голубой - цвет неба и чистоты. Очищает мысли, дает ясность видения и связь с небесными силами.",
+    blue: "Синий - цвет неба и духовности. Развивает интуицию, связь с высшими силами и глубокое понимание.",
+    navy: "Темно-синий - цвет мистики и тайны. Открывает скрытые знания и развивает магические способности.",
+    purple: "Фиолетовый - цвет магии и преображения. Усиливает духовные способности и связь с тонким миром.",
+    violet: "Сиреневый - цвет интуиции и вдохновения. Развивает творческие способности и экстрасенсорику.",
+    magenta: "Пурпурный - цвет королевской власти и высшей магии. Дает силу влияния и духовное превосходство.",
+    white: "Белый - цвет чистоты и защиты. Очищает от негативной энергии, дает покой и божественную защиту.",
+    silver: "Серебряный - цвет лунной магии и женской силы. Усиливает интуицию и связь с лунными циклами.",
+    gray: "Серый - цвет стабильности и баланса. Нейтрализует негативные энергии и дает внутреннее равновесие.",
+    charcoal: "Угольный - цвет силы и глубины. Аккумулирует энергию и дает устойчивость к внешним воздействиям.",
+    black: "Черный - цвет мудрости и защиты. Поглощает зло, дает глубокое понимание и связь с древними знаниями.",
+    brown: "Коричневый - цвет земли и стабильности. Укрепляет семейные узы, дает уверенность и связь с предками.",
+    beige: "Бежевый - цвет уюта и комфорта. Создает атмосферу домашнего тепла и спокойствия.",
+    tan: "Песочный - цвет времени и мудрости. Помогает обрести терпение и понимание жизненных циклов."
+};
+
+        // Enhanced tooltips
+        document.querySelectorAll('.color-option').forEach(option => {
+            const color = option.dataset.color;
+            option.title = colorMeanings[color];
+        });
+    </script>
+</body>
+</html>
